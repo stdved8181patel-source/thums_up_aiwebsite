@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thums Up Video Marketing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            line-height: 1.6;
+        }
+        header {
+            background: #000;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            color: red;
+            font-size: 28px;
+            margin: 0;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        nav a {
+            color: white;
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a:hover {
+            color: red;
+        }
+        nav select {
+            margin-left: 25px;
+            padding: 8px;
+            background: #111;
+            color: white;
+            border: 1px solid red;
+            cursor: pointer;
+        }
+        .nav-btn {
+            margin-left: 20px;
+            padding: 8px 15px;
+            background: red;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+        }
+        .modal-content button {
+            width: 100%;
+            padding: 10px;
+            background: red;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        .close {
+            float: right;
+            cursor: pointer;
+            color: red;
+            font-size: 18px;
+        }
+        section {
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        h2 {
+            color: #ff0000;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        video {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .card {
+            background: #1c1c1c;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .description {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+        .unified-footer {
+            background: #111;
+            padding: 50px;
+            text-align: center;
+        }
+        .footer-content h2 {
+            color: red;
+        }
+        .footer-content p {
+            color: #aaa;
+        }
+        .social-icons {
+            margin-top: 20px;
+        }
+        .social-icons a {
+            color: white;
+            margin: 0 12px;
+            font-size: 22px;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            color: red;
+        }
+        .footer-bottom {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Thums Up</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Benefits</a>
+        <a href="content.html">Story</a>
+        <a href="contact.html">contact</a>
+
+        <select onchange="if(this.value) window.location.href=this.value">
+            <option value="">Select Campaign</option>
+            <option value="email-marketing.html">Email Marketing</option>
+            <option value="mobile_marketing.html">Mobil Marketing</option>
+            <option value="socialMedia.html">Social Media</option>
+            <option value="affiliate-marketing.html">Affiliate</option>
+            <option value="video_marketing.html">Video Marketing</option>
+            <option value="blog.html">Blog</option>
+        </select>
+
+        <button class="nav-btn" onclick="openModal('login')">Login</button>
+        <button class="nav-btn" onclick="openModal('register')">Register</button>
+    </nav>
+</header>
+
+<!-- LOGIN MODAL -->
+<div id="login" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('login')">&times;</span>
+        <h2>Login</h2>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div id="register" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('register')">&times;</span>
+        <h2>Register</h2>
+        <input type="text" placeholder="Username">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button>Register</button>
+    </div>
+</div>
+
+<section>
+    <h2>What is Video Marketing?</h2>
+    <p>
+        Video marketing is a digital marketing strategy that uses videos to promote a brand, product, or service. 
+        It communicates messages through visual storytelling, advertisements, and engaging content. 
+        Video marketing increases brand awareness, builds trust, and influences purchasing decisions.
+     <p> In a short way we say Give advertisement or a promotion of our product through any video is called a video marketing </p>
+</p>
+</section>
+
+<section>
+    <h2>Thums Up Campaign Videos</h2>
+
+    <div class="video-grid">
+        
+        <div class="card">
+            <h3>Animation:</h3>
+            <video controls>
+                <source src="animetion.mp4" type="video/mp4">
+            </video>
+            <p class="description">
+               Animated marketing videos are creative, moving visuals used to explain, promote, or tell a brand's story. They are highly effective because they simplify complex ideas and grab attention quickly. 
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Event videos:</h3>
+            <video controls>
+                <source src="Augmented reality videos.mp4" type="video/mp4">
+            </video>
+            <p class="description">
+               Event marketing videos (events ke liye videos) ka use brand awareness badhane, logo ko engage karne aur sales generate karne ke liye kiya jaata hai. Inhe 3 main parts mein divide kar sakte hain: Pre-event, During-event, aur Post-event. 
+            <br>1. Pre-Event<br>2. During-Event <br>3. Post-Event  </p>
+        </div>
+
+        <div class="card">
+            <h3>Brand videos:</h3>
+            <video controls>
+                <source src="brand.mp4" type="video/mp4">
+            </video>
+            <p class="description">Video marketing aajkal brand awareness aur sales badhane ke liye sabse important tool hai. Yeh short aur entertaining tareeke se customer ko brand se jodte hain.
+                <br>1. Brand Story Videos<br>2. Short-form Social Media Videos ,etc.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Demo videos:</h3>
+            <video controls>
+                <source src="demo.mp4" type="video/mp4">
+            </video>
+            <p class="description">
+             Marketing Demo Videos (Demo Videos) ka matlab hai apne product ya service ki working dikhana. Ye potential customers ko samjhata hai ki product kaise kaam karta hai aur unki life kaise aasaan banata hai </p>
+        </div>
+
+         <div class="card">
+            <h3>Augmented reality videos:</h3>
+            <video controls>
+                <source src="event.mp4" type="video/mp4">
+            </video>
+            <p class="description">
+             Augmented Reality (AR) videos marketing mein "magic" ki tarah hain, jo real world mein digital cheezon ko add kar dete hain. Thums Up jaise brands ise "Toofan" (high energy) dikhane aur audience ko engage karne ke liye use karte hain. <br>1. AR Filters/Effects (Instagram/Snapchat):
+Easy Lang: Face ya surroundings pe filters lagana.
+Thums Up Style: Jaise Thums Up ka 'Toofan' effect, jisme bottle scan karte hi screen pe digital energy/graffiti aa jaye. <br>2. Interactive Product Packaging (Scan to Win):
+Easy Lang: Bottle ya can pe bane QR code ko scan karke video chalu karna</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Marketing Strategy Highlights</h2>
+    <div class="card">
+        <p><strong>High-Impact Visuals:</strong> Extreme stunts and bold cinematography.</p>
+        <p><strong>Celebrity Endorsements:</strong> Action heroes enhance brand image.</p>
+        <p><strong>Emotional Appeal:</strong> Focus on courage and strength.</p>
+        <p><strong>Digital Reach:</strong> Strong presence on YouTube and social media.</p>
+    </div>
+</section>
+
+<footer class="unified-footer">
+    <div class="footer-content">
+        <h2>Follow Thums Up</h2>
+        <p>Celebrate thunder moments with Bumrah & SRK.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Thums Up. Taste the Thunder.</p>
+    </div>
+</footer>
+
+<script>
+function openModal(id){
+    document.getElementById(id).style.display="flex";
+}
+function closeModal(id){
+    document.getElementById(id).style.display="none";
+}
+</script>
+
+</body>
+</html>

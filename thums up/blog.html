@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thums Up Presentation</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#111;
+color:white;
+}
+
+/* UPDATED HEADER (SAME AS GIVEN) */
+header{
+background:#000;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+color:red;
+font-size:28px;
+}
+
+nav{
+display:flex;
+align-items:center;
+}
+
+nav a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+font-weight:500;
+}
+
+nav a:hover{
+color:red;
+}
+
+nav select{
+margin-left:25px;
+padding:8px;
+background:#111;
+color:white;
+border:1px solid red;
+cursor:pointer;
+}
+
+/* LOGIN BUTTONS */
+.nav-btn{
+margin-left:20px;
+padding:8px 15px;
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#1a1a1a;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+}
+
+.modal-content input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+}
+
+.modal-content button{
+width:100%;
+padding:10px;
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.close{
+float:right;
+cursor:pointer;
+color:red;
+font-size:18px;
+}
+
+/* ORIGINAL CSS (UNCHANGED BELOW) */
+
+.presentation-header{
+text-align:center;
+padding:80px 60px;
+background:linear-gradient(to right,#000,#1a1a1a);
+}
+
+.category-tag{
+color:red;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+.presentation-header h1{
+font-size:42px;
+margin:20px 0;
+color:red;
+}
+
+.meta-info{
+color:#ccc;
+}
+
+.hero-container{
+text-align:center;
+padding:40px;
+position:relative;
+}
+
+.main-hero-img{
+width:80%;
+max-width:900px;
+border-radius:10px;
+box-shadow:0 0 30px rgba(255,0,0,0.4);
+border:4px solid red;
+}
+
+.badge{
+position:absolute;
+top:10px;
+right:15%;
+background:#000;
+color:red;
+padding:15px;
+border-radius:50%;
+border:2px solid red;
+font-size:12px;
+}
+
+.content-wrapper{
+display:flex;
+gap:50px;
+padding:80px;
+flex-wrap:wrap;
+}
+
+.article-body{
+flex:2;
+}
+
+.article-body h2{
+font-size:26px;
+color:red;
+margin-top:30px;
+}
+
+.article-body p{
+color:#ddd;
+line-height:1.8;
+}
+
+.sidebar{
+flex:1;
+}
+
+.sidebar-card{
+background:#1a1a1a;
+margin-bottom:30px;
+border-radius:12px;
+overflow:hidden;
+transition:0.3s;
+}
+
+.sidebar-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(255,0,0,0.4);
+}
+
+.sidebar-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.card-content h4{
+color:red;
+}
+
+/* UPDATED FOOTER (SAME AS GIVEN) */
+.unified-footer{
+background:#111;
+padding:50px;
+text-align:center;
+}
+
+.social-icons a{
+color:white;
+margin:0 12px;
+font-size:22px;
+}
+
+.social-icons a:hover{
+color:red;
+}
+
+.footer-bottom{
+margin-top:20px;
+font-size:14px;
+color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- UPDATED HEADER -->
+<header>
+<h1>Thums Up</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Benefits</a>
+<a href="content.html">Story</a>
+<a href="contact.html">contact</a>
+
+<select onchange="if(this.value) window.location.href=this.value">
+<option value="">Select Campaign</option>
+<option value="email-marketing.html">Email Marketing</option>
+<option value="mobile_marketing.html">Mobil Marketing</option>
+<option value="socialMedia.html">Social Media</option>
+<option value="affiliate-marketing.html">Affiliate</option>
+<option value="video_marketing.html">Video Marketing</option>
+<option value="blog.html">Blog</option>
+</select>
+
+<button class="nav-btn" onclick="openModal('login')">Login</button>
+<button class="nav-btn" onclick="openModal('register')">Register</button>
+</nav>
+</header>
+
+<!-- LOGIN MODAL -->
+<div id="login" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('login')">&times;</span>
+<h2>Login</h2>
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<button>Login</button>
+</div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div id="register" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('register')">&times;</span>
+<h2>Register</h2>
+<input type="text" placeholder="Username">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button>
+</div>
+</div>
+
+<!-- CONTENT (UNCHANGED) -->
+<section class="presentation-header">
+<span class="category-tag">Taste the Thunder</span>
+<h1>The Thums Up Experience</h1>
+<p class="meta-info">Digital Marketing Presentation 2026</p>
+</section>
+
+<div class="hero-container">
+<div class="badge">Strong<br>2026</div>
+<img src="product.png" class="main-hero-img">
+</div>
+
+<div class="content-wrapper">
+
+<main class="article-body">
+<p>
+Thums Up represents boldness and fearless energy. This presentation explains how the brand connects with youth and dominates the market.
+</p>
+
+<h2>I. Brand Power</h2>
+<p>
+Thums Up is known for its strong taste and bold identity. It connects with adventure and thrill seekers.
+</p>
+
+<h2>II. Market Impact</h2>
+<p>
+Through social media campaigns and celebrity endorsements, it continues to grow rapidly.
+</p>
+
+<h2>III. Future Growth</h2>
+<p>
+The brand is evolving with digital strategies, influencer collaborations, and youth engagement.
+</p>
+</main>
+
+<aside class="sidebar">
+
+<div class="sidebar-card">
+<img src="product2.png">
+<div class="card-content">
+<h4>Bold Campaigns</h4>
+<p>Explore powerful marketing strategies.</p>
+</div>
+</div>
+
+<div class="sidebar-card">
+<img src="product1.png">
+<div class="card-content">
+<h4>Youth Connection</h4>
+<p>How brand connects with young audience.</p>
+</div>
+</div>
+
+</aside>
+
+</div>
+
+<!-- UPDATED FOOTER -->
+<footer class="unified-footer">
+<div class="footer-content">
+<h2>Follow Thums Up</h2>
+<p>Celebrate thunder moments with Bumrah & SRK.</p>
+
+<div class="social-icons">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+
+<div class="footer-bottom">
+<p>© 2025 Thums Up. Taste the Thunder.</p>
+</div>
+</footer>
+
+<script>
+function openModal(id){
+document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+</script>
+
+</body>
+</html>

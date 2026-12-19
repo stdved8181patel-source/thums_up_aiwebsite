@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Thunder Story</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI', Arial, sans-serif;
+background:#0f0f0f;
+color:#f2f2f2;
+line-height:1.7;
+}
+
+/* HEADER */
+header{
+background:#000;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+color:red;
+font-size:28px;
+letter-spacing:1px;
+}
+
+nav{
+display:flex;
+align-items:center;
+}
+
+nav a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+font-weight:500;
+}
+
+nav a:hover{
+color:red;
+}
+
+nav select{
+margin-left:25px;
+padding:8px;
+background:#111;
+color:white;
+border:1px solid red;
+cursor:pointer;
+}
+
+.nav-btn{
+margin-left:20px;
+padding:8px 15px;
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#1a1a1a;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+}
+
+.modal-content input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+}
+
+.modal-content button{
+width:100%;
+padding:10px;
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.close{
+float:right;
+cursor:pointer;
+color:red;
+font-size:18px;
+}
+
+/* CONTENT PAGE */
+.content-page{
+max-width:900px;
+margin:80px auto;
+padding:0 20px;
+}
+
+.content-page h2{
+color:#e10600;
+margin-top:50px;
+margin-bottom:15px;
+font-size:28px;
+border-left:4px solid #e10600;
+padding-left:12px;
+}
+
+.content-page p{
+color:#d0d0d0;
+font-size:17px;
+}
+
+.content-page ul,
+.content-page ol{
+margin-top:15px;
+padding-left:25px;
+color:#c0c0c0;
+}
+
+.content-page li{
+margin-bottom:10px;
+}
+
+/* FOOTER */
+.unified-footer{
+background:#111;
+padding:50px;
+text-align:center;
+margin-top:80px;
+}
+
+.footer-content h2{
+color:red;
+margin-bottom:10px;
+}
+
+.footer-content p{
+color:#aaa;
+}
+
+.social-icons{
+margin-top:20px;
+}
+
+.social-icons a{
+color:white;
+margin:0 12px;
+font-size:22px;
+}
+
+.social-icons a:hover{
+color:red;
+}
+
+.footer-bottom{
+margin-top:20px;
+font-size:14px;
+color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Thums Up</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Benefits</a>
+<a href="content.html">Story</a>
+<a href="contact.html">contact</a>
+
+<select onchange="if(this.value) window.location.href=this.value">
+<option value="">Select Campaign</option>
+<option value="email-marketing.html">Email Marketing</option>
+<option value="mobile_marketing.html">Mobil Marketing</option>
+<option value="socialMedia.html">Social Media</option>
+<option value="affiliate-marketing.html">Affiliate</option>
+<option value="video_marketing.html">Video Marketing</option>
+<option value="blog.html">Blog</option>
+</select>
+
+<button class="nav-btn" onclick="openModal('login')">Login</button>
+<button class="nav-btn" onclick="openModal('register')">Register</button>
+</nav>
+</header>
+
+<!-- LOGIN MODAL -->
+<div id="login" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('login')">&times;</span>
+<h2>Login</h2>
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<button>Login</button>
+</div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div id="register" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('register')">&times;</span>
+<h2>Register</h2>
+<input type="text" placeholder="Username">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button>
+</div>
+</div>
+
+<section class="content-page">
+
+<h2>Why Thums Up Exists</h2>
+<p>
+Thums Up was born for those who choose the tougher road. It was created for people
+who live with confidence, embrace challenges, and celebrate their victories with pride.
+Every bottle delivers a bold cola experience that reflects strength, character, and
+an unapologetic attitude toward life.
+</p>
+
+<h2>What Makes It Different</h2>
+<ul>
+<li>A strong, intense cola flavour with a powerful fizz that leaves a lasting impression.</li>
+<li>A bold taste profile designed to stand apart from ordinary soft drinks.</li>
+<li>A brand identity built around courage, thrill, and fearless energy.</li>
+</ul>
+
+<h2>Designed for an Active Lifestyle</h2>
+<ol>
+<li>Start your day with the iconic punch of Thums Up Original.</li>
+<li>Reach for Thums Up Strong when you want an extra bold kick.</li>
+<li>Choose Thums Up Zero for the same thunder taste with zero sugar.</li>
+<li>Make every celebration, workout, road trip, or achievement even more refreshing with an ice-cold bottle.</li>
+</ol>
+
+<h2>Inspired by Champions</h2>
+<p>
+From high-pressure cricket grounds to action-packed cinema screens,
+Thums Up represents the mindset of champions — resilient, daring, and unstoppable.
+It stands for individuals who push limits, rise after every challenge,
+and carry their bold spirit wherever they go.
+</p>
+
+</section>
+
+<footer class="unified-footer">
+<div class="footer-content">
+<h2>Follow Thums Up</h2>
+<p>Celebrate thunder moments with Bumrah & SRK.</p>
+<div class="social-icons">
+<a href="https://www.instagram.com/reel/C8BYXfHpfkR/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://www.facebook.com/JaspritJBumrah/videos/thums-up/3150561481884985/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+<a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+<a href="https://www.youtube.com/watch?v=JnPLfeqDEN8" target="_blank"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Thums Up. Taste the Thunder.</p>
+</div>
+</footer>
+
+<script>
+console.log("Thums Up Story Page Loaded Successfully");
+
+function openModal(id){
+document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+</script>
+
+</body>
+</html>

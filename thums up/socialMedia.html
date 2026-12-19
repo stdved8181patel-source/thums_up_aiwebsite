@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thumbs Up | Social Media Strategy</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#111;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes glow{
+0%{box-shadow:0 0 10px rgba(255,0,0,0.3);}
+50%{box-shadow:0 0 30px rgba(255,0,0,0.7);}
+100%{box-shadow:0 0 10px rgba(255,0,0,0.3);}
+}
+
+/* HEADER */
+header{
+background:#000;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+header h1{
+color:#ff0000;
+font-size:28px;
+}
+
+nav{
+display:flex;
+align-items:center;
+}
+
+nav a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff0000;
+}
+
+nav select{
+margin-left:25px;
+padding:8px;
+background:#111;
+color:white;
+border:1px solid #ff0000;
+cursor:pointer;
+}
+
+/* BUTTON */
+.nav-btn{
+margin-left:20px;
+padding:8px 15px;
+background:#ff0000;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+transition:0.3s;
+}
+
+.nav-btn:hover{
+background:#cc0000;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+animation:fadeUp 0.4s ease;
+}
+
+.modal-content{
+background:#1a1a1a;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+animation:fadeUp 0.5s ease;
+}
+
+.modal-content input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+}
+
+.modal-content button{
+width:100%;
+padding:10px;
+background:#ff0000;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.close{
+float:right;
+cursor:pointer;
+color:#ff0000;
+font-size:18px;
+}
+
+/* HERO */
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px 60px;
+background:linear-gradient(to right,#000,#1a1a1a);
+gap:40px;
+flex-wrap:wrap;
+animation:fadeUp 1s ease;
+}
+
+.hero-text{
+max-width:50%;
+}
+
+.hero-text h2{
+font-size:42px;
+margin:20px 0;
+color:#ff0000;
+}
+
+.hero-text p{
+font-size:18px;
+line-height:1.6;
+color:#ddd;
+}
+
+.hero-text button{
+padding:14px 30px;
+background:#ff0000;
+border:none;
+color:white;
+cursor:pointer;
+font-size:16px;
+margin-top:20px;
+transition:0.3s;
+}
+
+.hero-text button:hover{
+background:#cc0000;
+}
+
+.hero-image img{
+width:250px;
+height:250px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #ff0000;
+animation:glow 2s infinite;
+}
+
+/* CHANNELS SECTION */
+.channels-section{
+padding:80px;
+text-align:center;
+animation:fadeUp 1s ease;
+}
+
+.channels-section h2{
+color:#ff0000;
+margin-bottom:40px;
+}
+
+.grid-channels{
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.channel-card{
+background:#1a1a1a;
+padding:25px;
+width:250px;
+border-radius:12px;
+transition:0.4s;
+border:1px solid rgba(255,0,0,0.2);
+}
+
+.channel-card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 0 25px rgba(255,0,0,0.6);
+}
+
+.channel-card h4{
+color:#ff0000;
+}
+
+/* STATS */
+.stats-section{
+display:flex;
+justify-content:center;
+gap:40px;
+padding:60px;
+flex-wrap:wrap;
+background:#000;
+}
+
+.stat-card{
+text-align:center;
+padding:30px;
+background:#1a1a1a;
+border-radius:10px;
+transition:0.3s;
+}
+
+.stat-card:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px rgba(255,0,0,0.5);
+}
+
+.stat-card h2{
+color:#ff0000;
+}
+
+/* FOOTER */
+.unified-footer{
+background:#111;
+padding:50px;
+text-align:center;
+margin-top:50px;
+}
+
+.footer-content h2{
+color:red;
+}
+
+.footer-content p{
+color:#aaa;
+}
+
+.social-icons{
+margin-top:20px;
+}
+
+.social-icons a{
+color:white;
+margin:0 12px;
+font-size:22px;
+}
+
+.social-icons a:hover{
+color:red;
+}
+
+.footer-bottom{
+margin-top:20px;
+font-size:14px;
+color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Thums Up</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Benefits</a>
+<a href="content.html">Story</a>
+<a href="contact.html">contact</a>
+
+<select onchange="if(this.value) window.location.href=this.value">
+<option value="">Select Campaign</option>
+<option value="email-marketing.html">Email Marketing</option>
+<option value="mobile_marketing.html">Mobil Marketing</option>
+<option value="socialMedia.html">Social Media</option>
+<option value="affiliate-marketing.html">Affiliate</option>
+<option value="video_marketing.html">Video Marketing</option>
+<option value="blog.html">Blog</option>
+</select>
+
+<button class="nav-btn" onclick="openModal('login')">Login</button>
+<button class="nav-btn" onclick="openModal('register')">Register</button>
+</nav>
+</header>
+
+<!-- MODALS SAME -->
+<div id="login" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('login')">&times;</span>
+<h2>Login</h2>
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<button>Login</button>
+</div>
+</div>
+
+<div id="register" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('register')">&times;</span>
+<h2>Register</h2>
+<input type="text" placeholder="Username">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button>
+</div>
+</div>
+
+<section class="hero">
+<div class="hero-image">
+<img src="gaming.png">
+</div>
+
+<div class="hero-text">
+<p class="tagline">Brand Awareness</p>
+<h2>Thumbs Up Digital Growth Strategy</h2>
+<p>BUILDING A STRONG PRESENCE THROUGH INSTAGRAM, FACEBOOK, AND HIGH-ENERGY CAMPAIGNS TO ENGAGE YOUTH ACROSS INDIA.</p>
+<button onclick="explore()">Explore Campaigns</button>
+</div>
+</section>
+
+<section class="channels-section">
+<h2>Our Campaign Channels</h2>
+<div class="grid-channels">
+<div class="channel-card">
+<h4>Instagram Reels</h4>
+<p>High-energy stunt videos featuring Thums Up moments with bold attitude.</p>
+</div>
+<div class="channel-card">
+<h4>Celebrity Campaigns</h4>
+<p>Power-packed promotions with stars like SRK & Bumrah inspiring fearless youth.</p>
+</div>
+<div class="channel-card">
+<h4>YouTube Ads</h4>
+<p>Action-packed storytelling ads delivering the "Taste the Thunder" experience.</p>
+</div>
+<div class="channel-card">
+<h4>Digital Promotions</h4>
+<p>Targeted campaigns engaging young audiences across social media platforms.</p>
+</div>
+</div>
+</section>
+
+<section class="stats-section">
+<div class="stat-card">
+<h2>5M+</h2>
+<p>Social Media Fans</p>
+</div>
+<div class="stat-card">
+<h2>3M+</h2>
+<p>Campaign Reach</p>
+</div>
+<div class="stat-card">
+<h2>4.8★</h2>
+<p>Customer Rating</p>
+</div>
+</section>
+
+<footer class="unified-footer">
+<div class="footer-content">
+<h2>Follow Thums Up</h2>
+<p>Celebrate thunder moments with Bumrah & SRK.</p>
+<div class="social-icons">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Thums Up. Taste the Thunder.</p>
+</div>
+</footer>
+
+<script>
+function explore(){
+alert("Get ready to engage with Thumbs Up campaigns!");
+}
+
+function openModal(id){
+document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+</script>
+
+</body>
+</html>

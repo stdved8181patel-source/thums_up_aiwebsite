@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Thums Up</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI', Arial, sans-serif;
+background:#0f0f0f;
+color:#fff;
+line-height:1.6;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+background:#000;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+width:100%;
+z-index:1000;
+}
+
+header h1{
+color:red;
+font-size:28px;
+}
+
+nav{
+display:flex;
+align-items:center;
+}
+
+nav a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+font-weight:500;
+}
+
+nav a:hover{
+color:red;
+}
+
+nav select{
+margin-left:25px;
+padding:8px;
+background:#111;
+color:white;
+border:1px solid red;
+cursor:pointer;
+}
+
+.nav-btn{
+margin-left:20px;
+padding:8px 15px;
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#1a1a1a;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+}
+
+.modal-content input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+}
+
+.modal-content button{
+width:100%;
+padding:10px;
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.close{
+float:right;
+cursor:pointer;
+color:red;
+font-size:18px;
+}
+
+/* HERO SECTION */
+.hero{
+height:60vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url('Connect1.png');
+background-size:cover;
+background-position:center;
+padding-top:80px;
+}
+
+
+
+
+
+
+.hero h2{
+font-size:40px;
+color:#e10600;
+letter-spacing:2px;
+}
+
+.hero p{
+max-width:600px;
+margin-top:15px;
+color:#ddd;
+}
+
+/* CONTACT SECTION */
+.contact-wrapper{
+display:flex;
+justify-content:center;
+align-items:flex-start;
+gap:60px;
+max-width:1100px;
+margin:100px auto;
+padding:0 40px;
+flex-wrap:wrap;
+}
+
+/* CONTACT INFO */
+.contact-info{
+flex:1;
+min-width:280px;
+}
+
+.contact-info h3{
+color:#e10600;
+margin-bottom:20px;
+font-size:24px;
+}
+
+.contact-info p{
+color:#bbb;
+margin-bottom:15px;
+}
+
+/* FORM */
+.contact-form{
+flex:1;
+min-width:300px;
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:12px;
+backdrop-filter:blur(8px);
+box-shadow:0 0 40px rgba(225,6,0,0.2);
+}
+
+.contact-form h3{
+color:#e10600;
+margin-bottom:20px;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+input, textarea{
+padding:14px;
+border:1px solid rgba(255,255,255,0.1);
+background:#141414;
+color:#fff;
+border-radius:6px;
+transition:0.3s;
+}
+
+input:focus, textarea:focus{
+outline:none;
+border-color:#e10600;
+box-shadow:0 0 10px rgba(225,6,0,0.4);
+}
+
+button{
+padding:14px;
+background:linear-gradient(90deg,#e10600,#b00400);
+color:#fff;
+border:none;
+border-radius:6px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 6px 15px rgba(225,6,0,0.5);
+}
+
+/* FOOTER */
+.unified-footer{
+background:#111;
+padding:50px;
+text-align:center;
+margin-top:100px;
+}
+
+.footer-content h2{
+color:red;
+}
+
+.footer-content p{
+color:#aaa;
+}
+
+.social-icons{
+margin-top:20px;
+}
+
+.social-icons a{
+color:white;
+margin:0 12px;
+font-size:22px;
+}
+
+.social-icons a:hover{
+color:red;
+}
+
+.footer-bottom{
+margin-top:20px;
+font-size:14px;
+color:#aaa;
+}
+
+/* ANIMATION */
+.fade-in{
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+
+.fade-in.active{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Thums Up</h1>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="services.html">Benefits</a>
+  <a href="content.html">Story</a>
+  <a href="contact.html">contact</a>
+
+  <select onchange="if(this.value) window.location.href=this.value">
+    <option value="">Select Campaign</option>
+    <option value="email-marketing.html">Email Marketing</option>
+    <option value="mobile_marketing.html">Mobil Marketing</option>
+    <option value="socialMedia.html">Social Media</option>
+    <option value="affiliate-marketing.html">Affiliate</option>
+    <option value="video_marketing.html">Video Marketing</option>
+    <option value="blog.html">Blog</option>
+  </select>
+
+  <button class="nav-btn" onclick="openModal('login')">Login</button>
+  <button class="nav-btn" onclick="openModal('register')">Register</button>
+</nav>
+</header>
+
+<!-- LOGIN MODAL -->
+<div id="login" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('login')">&times;</span>
+<h2>Login</h2>
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<button>Login</button>
+</div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div id="register" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('register')">&times;</span>
+<h2>Register</h2>
+<input type="text" placeholder="Username">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button>
+</div>
+</div>
+
+<section class="hero">
+<div>
+<h2>Connect With the Thunder</h2>
+<p>Whether it’s business, bulk orders, or brand partnerships — our team is ready to respond.</p>
+</div>
+</section>
+
+<section class="contact-wrapper fade-in">
+
+<div class="contact-info">
+<h3>Contact Information</h3>
+<p><strong>Email:</strong> support@thumsup.com</p>
+<p><strong>Phone:</strong> +91 98765 43210</p>
+<p><strong>Location:</strong> Mumbai, India</p>
+<p>We typically respond within 24–48 business hours.</p>
+</div>
+
+<div class="contact-form">
+<h3>Send Us a Message</h3>
+<form id="contactForm">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email Address" required>
+<input type="text" placeholder="City / Region">
+<textarea rows="4" placeholder="Your message"></textarea>
+<button type="submit">Send Message</button>
+</form>
+</div>
+
+</section>
+
+<footer class="unified-footer">
+<div class="footer-content">
+<h2>Follow Thums Up</h2>
+<p>Celebrate thunder moments with Bumrah & SRK.</p>
+<div class="social-icons">
+<a href="https://www.instagram.com/reel/C8BYXfHpfkR/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://www.facebook.com/JaspritJBumrah/videos/thums-up/3150561481884985/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+<a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+<a href="https://www.youtube.com/watch?v=JnPLfeqDEN8" target="_blank"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Thums Up. Taste the Thunder.</p>
+</div>
+</footer>
+
+<script>
+
+/* Form Alert */
+document.getElementById("contactForm").addEventListener("submit", function(e){
+e.preventDefault();
+alert("Thank you for contacting Thums Up! Our team will respond soon.");
+});
+
+/* Scroll Animation */
+window.addEventListener("scroll", function(){
+const fade = document.querySelector(".fade-in");
+const position = fade.getBoundingClientRect().top;
+const screen = window.innerHeight;
+if(position < screen - 100){
+fade.classList.add("active");
+}
+});
+
+function openModal(id){
+document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+
+</script>
+
+</body>
+</html>
